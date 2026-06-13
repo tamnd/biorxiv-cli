@@ -74,9 +74,16 @@ func NewClient(cfg Config) *Client {
 	}
 }
 
+// dateInterval returns a "YYYY-MM-DD/YYYY-MM-DD" interval for the last days days.
+func dateInterval(days int) string {
+	end := time.Now().Format("2006-01-02")
+	start := time.Now().AddDate(0, 0, -days).Format("2006-01-02")
+	return start + "/" + end
+}
+
 // Recent returns up to limit preprints from the last days days.
 func (c *Client) Recent(ctx context.Context, days, limit int) ([]Preprint, error) {
-	interval := fmt.Sprintf("%dd", days)
+	interval := dateInterval(days)
 	var out []Preprint
 	cursor := 0
 	for {
@@ -120,9 +127,7 @@ func (c *Client) Search(ctx context.Context, query string, days, limit int) ([]P
 		return nil, nil
 	}
 
-	end := time.Now().Format("2006-01-02")
-	start := time.Now().AddDate(0, 0, -days).Format("2006-01-02")
-	interval := start + "/" + end
+	interval := dateInterval(days)
 
 	const maxPages = 20
 	var out []Preprint
