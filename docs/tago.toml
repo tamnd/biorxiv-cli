@@ -1,0 +1,10 @@
+title       = "biorxiv"
+baseURL     = "https://biorxiv-cli.tamnd.com/"
+description = "Browse bioRxiv preprints for life sciences"
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/biorxiv-cli"
