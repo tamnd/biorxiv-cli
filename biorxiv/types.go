@@ -1,6 +1,7 @@
 package biorxiv
 
 import (
+	"encoding/json"
 	"errors"
 	"strings"
 )
@@ -29,10 +30,10 @@ type apiResponse struct {
 }
 
 type apiMessage struct {
-	Status string `json:"status"`
-	Total  int    `json:"total"`
-	Count  int    `json:"count"`
-	Cursor string `json:"cursor"`
+	Status string          `json:"status"`
+	Total  json.RawMessage `json:"total"` // string or int depending on endpoint
+	Count  int             `json:"count"`
+	Cursor json.RawMessage `json:"cursor"` // int or string depending on endpoint
 }
 
 type apiPreprint struct {
